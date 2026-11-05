@@ -1,0 +1,611 @@
+<!-- Copyright (c) 2026 ABDELHABIB ABATIOU. All Rights Reserved. -->
+<!-- Proprietary Software: MOP® Router OS. -->
+<!-- Contact: abdelhabibabatiou6@gmail.com | +212 712 72 60 81 -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a09">
+  <title>MOP® Router OS</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #080a09;
+      color: #f5f7f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #929a95;
+      --accent: #b7f36b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 43%, rgb(44 62 45 / 24%), transparent 48%),
+        #080a09;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      padding: 32px 6.5vw 22px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      justify-content: flex-start;
+    }
+
+    .language-select {
+      min-width: 128px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid #303732;
+      border-radius: 10px;
+      outline: none;
+      background: #101311;
+      color: #dfe4e0;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .language-select:focus-visible {
+      border-color: #91c954;
+      box-shadow: 0 0 0 3px rgb(183 243 107 / 11%);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    main {
+      display: grid;
+      flex: 1;
+      place-items: center;
+      padding: 54px 0;
+    }
+
+    .login-card {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 460px);
+      padding: 42px;
+      border: 1px solid #252b27;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgb(22 26 23 / 98%), rgb(14 17 15 / 98%));
+      box-shadow: 0 28px 90px rgb(0 0 0 / 48%), 0 1px 0 rgb(255 255 255 / 3%) inset;
+    }
+
+    .login-card::before,
+    .login-card::after {
+      position: absolute;
+      z-index: 0;
+      border-radius: 26px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 245deg,
+        #b7f36b 285deg,
+        #68d9ff 315deg,
+        transparent 350deg 360deg
+      );
+      content: "";
+      animation: icon-glow-rotate 9s linear infinite;
+      pointer-events: none;
+    }
+
+    .login-card::before {
+      inset: -2px;
+      padding: 1px;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.7;
+    }
+
+    .login-card::after {
+      inset: -3px;
+      filter: blur(18px);
+      opacity: 0.18;
+    }
+
+    .login-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-icon {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 32px;
+      place-items: center;
+      border: 1px solid rgb(183 243 107 / 24%);
+      border-radius: 18px;
+      background: rgb(183 243 107 / 8%);
+      color: var(--accent);
+    }
+
+    .card-icon::before,
+    .card-icon::after {
+      position: absolute;
+      z-index: -1;
+      border-radius: 22px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 245deg,
+        #b7f36b 285deg,
+        #68d9ff 315deg,
+        transparent 350deg 360deg
+      );
+      content: "";
+      animation: icon-glow-rotate 4s linear infinite;
+      pointer-events: none;
+    }
+
+    .card-icon::before {
+      inset: -3px;
+      padding: 2px;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .card-icon::after {
+      inset: -5px;
+      filter: blur(12px);
+      opacity: 0.65;
+    }
+
+    @keyframes icon-glow-rotate {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+
+    .card-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .brand-title {
+      margin: 0 0 7px;
+      color: #f5f7f5;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-align: center;
+    }
+
+    .brand-description {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-icon::before,
+      .card-icon::after,
+      .login-card::before,
+      .login-card::after,
+      .submit-button::before,
+      .submit-button::after {
+        animation: none;
+      }
+    }
+
+    .field {
+      margin-bottom: 21px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      color: #e2e6e3;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      height: 52px;
+      padding: 0 15px;
+      border: 1px solid #303732;
+      border-radius: 11px;
+      outline: none;
+      background: #101311;
+      color: #f5f7f5;
+      font-size: 14px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    input::placeholder {
+      color: #707873;
+    }
+
+    input:focus {
+      border-color: #91c954;
+      box-shadow: 0 0 0 3px rgb(183 243 107 / 11%);
+    }
+
+    input[type="password"],
+    input.password-visible {
+      padding-left: 52px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      transform: translateY(-50%);
+      place-items: center;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #9da69f;
+      cursor: pointer;
+    }
+
+    .toggle-password:hover {
+      background: #202621;
+      color: #f5f7f5;
+    }
+
+    .toggle-password:focus-visible,
+    .submit-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .toggle-password svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .submit-button {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      width: 100%;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 27px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #11170c;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .submit-button::before,
+    .submit-button::after {
+      position: absolute;
+      z-index: -1;
+      border-radius: 14px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 245deg,
+        #b7f36b 285deg,
+        #68d9ff 315deg,
+        transparent 350deg 360deg
+      );
+      content: "";
+      animation: icon-glow-rotate 5s linear infinite;
+      pointer-events: none;
+    }
+
+    .submit-button::before {
+      inset: -2px;
+      padding: 2px;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .submit-button::after {
+      inset: -4px;
+      filter: blur(10px);
+      opacity: 0.65;
+    }
+
+    .submit-button > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      background: #c8ff82;
+    }
+
+    .submit-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .form-message {
+      min-height: 20px;
+      margin: 14px 0 0;
+      color: #f2c879;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 22px 20px 18px;
+      }
+
+      main {
+        padding: 36px 0;
+      }
+
+      .login-card {
+        padding: 30px 24px;
+        border-radius: 20px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <label class="visually-hidden" for="language-select">اللغة</label>
+      <select class="language-select" id="language-select" aria-label="اللغة">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
+    </header>
+
+    <main>
+      <section class="login-card" aria-label="تسجيل الدخول">
+        <h1 class="brand-title">MOP® Router OS</h1>
+        <p class="brand-description" id="login-description">بوابة إدارة الشبكة المحلية</p>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 10.5h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Zm-1 0h18M8 15h.01M12 15h.01M16 15h.01M8 6.5a6 6 0 0 1 8 0M5.5 4a9.5 9.5 0 0 1 13 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="username">اسم المستخدم</label>
+            <input id="username" name="username" type="text" placeholder="admin" autocomplete="username" pattern="admin" maxlength="5" required>
+          </div>
+
+          <div class="field">
+            <label for="password">كلمة المرور</label>
+            <div class="input-wrap">
+              <input id="password" name="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" maxlength="128" required>
+              <button class="toggle-password" id="toggle-password" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="submit-button" type="submit">
+            <span id="submit-label">تسجيل الدخول</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    const languageSelect = document.getElementById("language-select");
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("toggle-password");
+    const loginForm = document.getElementById("login-form");
+    const formMessage = document.getElementById("form-message");
+    const savedLanguage = localStorage.getItem("mop-language");
+    if (["ar", "en", "fr", "es"].includes(savedLanguage)) languageSelect.value = savedLanguage;
+
+    const translations = {
+      ar: {
+        pageTitle: "MOP® Router OS | تسجيل الدخول",
+        username: "اسم المستخدم",
+        usernamePlaceholder: "admin",
+        password: "كلمة المرور",
+        passwordPlaceholder: "أدخل كلمة المرور",
+        showPassword: "إظهار كلمة المرور",
+        hidePassword: "إخفاء كلمة المرور",
+        submit: "تسجيل الدخول",
+        formatError: "اسم المستخدم الثابت هو admin. تحقق من كلمة المرور وحاول مرة أخرى.",
+        loginDescription: "بوابة إدارة الشبكة المحلية",
+        credentialsError: "اسم المستخدم أو كلمة المرور غير صحيحة.",
+        rateLimitError: "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.",
+        unavailableError: "تعذر الاتصال بالخادم. تحقق من تشغيله ثم حاول مجدداً.",
+        language: "اللغة",
+        direction: "rtl"
+      },
+      en: {
+        pageTitle: "MOP® Router OS | Sign in",
+        username: "Username",
+        usernamePlaceholder: "admin",
+        password: "Password",
+        passwordPlaceholder: "Enter your password",
+        showPassword: "Show password",
+        hidePassword: "Hide password",
+        submit: "Sign in",
+        formatError: "The fixed username is admin. Check the password and try again.",
+        loginDescription: "Local network administration",
+        credentialsError: "The username or password is incorrect.",
+        rateLimitError: "Too many attempts. Wait a little and try again.",
+        unavailableError: "Could not reach the server. Check that it is running and try again.",
+        language: "Language",
+        direction: "ltr"
+      },
+      fr: {
+        pageTitle: "MOP® Router OS | Connexion",
+        username: "Nom d'utilisateur",
+        usernamePlaceholder: "admin",
+        password: "Mot de passe",
+        passwordPlaceholder: "Saisissez votre mot de passe",
+        showPassword: "Afficher le mot de passe",
+        hidePassword: "Masquer le mot de passe",
+        submit: "Se connecter",
+        formatError: "Le nom d'utilisateur fixe est admin. Vérifiez le mot de passe puis réessayez.",
+        loginDescription: "Administration du réseau local",
+        credentialsError: "Le nom d'utilisateur ou le mot de passe est incorrect.",
+        rateLimitError: "Trop de tentatives. Veuillez patienter avant de réessayer.",
+        unavailableError: "Impossible de joindre le serveur. Vérifiez qu'il est démarré puis réessayez.",
+        language: "Langue",
+        direction: "ltr"
+      },
+      es: {
+        pageTitle: "MOP® Router OS | Inicio de sesión",
+        username: "Nombre de usuario",
+        usernamePlaceholder: "admin",
+        password: "Contraseña",
+        passwordPlaceholder: "Introduce tu contraseña",
+        showPassword: "Mostrar contraseña",
+        hidePassword: "Ocultar contraseña",
+        submit: "Iniciar sesión",
+        formatError: "El nombre de usuario fijo es admin. Comprueba la contraseña e inténtalo de nuevo.",
+        loginDescription: "Administración de la red local",
+        credentialsError: "El nombre de usuario o la contraseña no son correctos.",
+        rateLimitError: "Demasiados intentos. Espera un poco y vuelve a intentarlo.",
+        unavailableError: "No se pudo conectar con el servidor. Comprueba que esté en ejecución e inténtalo de nuevo.",
+        language: "Idioma",
+        direction: "ltr"
+      }
+    };
+
+    languageSelect.addEventListener("change", () => {
+      localStorage.setItem("mop-language", languageSelect.value);
+      const language = translations[languageSelect.value];
+      document.documentElement.lang = languageSelect.value;
+      document.documentElement.dir = language.direction;
+      document.title = language.pageTitle;
+      document.querySelector(".login-card").setAttribute("aria-label", language.submit);
+      document.getElementById("login-description").textContent = language.loginDescription;
+      document.querySelector('label[for="username"]').textContent = language.username;
+      document.getElementById("username").placeholder = language.usernamePlaceholder;
+      document.querySelector('label[for="password"]').textContent = language.password;
+      passwordInput.placeholder = language.passwordPlaceholder;
+      document.getElementById("submit-label").textContent = language.submit;
+      languageSelect.setAttribute("aria-label", language.language);
+      languageSelect.previousElementSibling.textContent = language.language;
+      togglePassword.setAttribute(
+        "aria-label",
+        passwordInput.type === "password" ? language.showPassword : language.hidePassword
+      );
+      formMessage.textContent = "";
+    });
+    languageSelect.dispatchEvent(new Event("change"));
+
+    togglePassword.addEventListener("click", () => {
+      const isVisible = passwordInput.type === "text";
+      passwordInput.type = isVisible ? "password" : "text";
+      togglePassword.setAttribute("aria-pressed", String(!isVisible));
+      const language = translations[languageSelect.value];
+      togglePassword.setAttribute("aria-label", isVisible ? language.showPassword : language.hidePassword);
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const language = translations[languageSelect.value];
+      const submittedUsername = document.getElementById("username").value;
+      const submittedPassword = passwordInput.value;
+      const submitButton = loginForm.querySelector(".submit-button");
+
+      if (submittedUsername !== "admin" || submittedPassword.length === 0 || new TextEncoder().encode(submittedPassword).length > 1024) {
+        formMessage.textContent = language.formatError;
+        return;
+      }
+
+      formMessage.textContent = "";
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: submittedUsername,
+            password: submittedPassword,
+            language: languageSelect.value
+          })
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          await window.MOPRouter.navigate(result.redirectUrl, { replace: true });
+          return;
+        }
+
+        const errorMessage = {
+          invalid_format: language.formatError,
+          invalid_credentials: language.credentialsError,
+          rate_limited: language.rateLimitError
+        };
+        formMessage.textContent = errorMessage[result.error] || language.unavailableError;
+      } catch (error) {
+        console.error(error);
+        formMessage.textContent = language.unavailableError;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+      }
+    });
+  </script>
+</body>
+</html>

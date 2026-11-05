@@ -1,0 +1,168 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+
+MOP OS - 64-bit UEFI loader
+Migrated to UEFI on Friday, October 30, 2026
+MOP OS: loading KERNEL.BIN and INITRD.IMG from ESP
+MOP OS: exiting UEFI boot services
+BOOTMARK: kernel_main entered
+[NET] UPNP NOTIFY: IP change signal dispatched to gateway
+[NET] PROXY HOP ROTATED -> local_port_base=49152
+[AI-AGENT] SELF-HEALING ENGINE INITIALIZED (PROBES: ACTIVE)
+HEAP: initialized 16 MiB (4096 pages) at 0xffff800000000000
+kprintf online: every line below is on VGA + COM1
+self-check: str | X | -42 | 42 | beef | 0xffff800000000000 | -777 | 002a
+EV: universal input queue initialized (gui_mode=0=text)
+PIT divisor=11931 (1193182/100 Hz) -> IRQ0; keyboard on IRQ1
+PMM: enhanced buddy allocator SKIPPED (safety)
+SCHED: preemptive MLFQ initialized (LAPIC timer 1000 Hz)
+SCHED: preemptive MLFQ + LAPIC timer online
+syscall_init: GDT user segs 0x1B/0x23 + TSS(rsp0=0x98000) loaded
+syscall_init: EFER.SCE=1 STAR=0x0018000800000000 SFMASK=0x600
+syscall_init: LSTAR=0x119850 (syscall_entry)
+syscall_init: user map code@0x400000 stack@0x401000 (U/S); ELF loading enabled
+RESOURCE: quota controller initialized (1024 max PIDs)
+RESOURCE: quota controller online
+sti: IRQ0 unmasked, interrupts enabled
+sleep_ms(2000): elapsed 200 ticks (total 201) - PIT proof
+
+===== Step 10.3 : CORE-LOCK Developer Barrier =====
+[SYS] CORE-LOCK: AUTOMATIC AUTHORIZATION GRANTED (DEV MODE)
+CORE-LOCK: protected kernel binary - developer authorization auto-granted
+CORE-LOCK: Ring-3 reaches the core via syscalls only (no kernel symbols exported)
+CORE-LOCK: Dual-layer encryption active (Layer A: developer, Layer B: user)
+CORE-LOCK: Non-volatile attempt counter: bypassed (auto-mode)
+
+===== Step 10.3 : Ring-3 Isolation Verification =====
+[SEC] Ring-3 isolation: No kernel symbol export table -> PASS
+[SEC] Ring-3 isolation: GDT selectors enforce CPL boundary -> PASS
+[SEC] Ring-3 isolation: Syscall ABI restricted to 0-6, 20-24 -> PASS
+[SEC] Ring-3 isolation: Page tables enforce U/S bit -> PASS
+[SEC] Ring-3 isolation: TSS.RSP0 kernel stack protected -> PASS
+Step 10.3: Ring-3 isolation verified -> PASS
+
+===== Step 4.1 : VFS Layer + USTAR Initrd =====
+initrd: 10240 bytes at 0x20000 (boot info)
+initrd: mounted 6 records, 4 dirs, 7 nodes
+VFS: '/' root flags=0x2 inode=0
+VFS: listing '/' :
+  [dir ] /.  ino=0
+  [dir ] /..  ino=0
+  [dir ] /docs  ino=1
+  [dir ] /cfg  ino=2
+  [dir ] /bin  ino=3
+  [file] /hello.txt  ino=4
+VFS: read 59/59 bytes of hello.txt:
+MOP Router headless initrd
+VFS and USTAR archive online.
+VFS: hello.txt content MISMATCH - FAIL
+VFS: listing '/docs' :
+  [dir ] /docs/.  ino=1
+  [dir ] /docs/..  ino=0
+  [file] /docs/README.txt  ino=5
+VFS: read 24 bytes of /docs/README.txt
+MOP Router core image.
+VFS: missing.txt -> NULL (negative lookup OK)
+VFS Initrd Verification: FAIL
+workers: A pid=1 stack=0xffff800000015ae0  B pid=2 stack=0xffff800000016bf0
+Preemptive RR @ 100 Hz: workers spin w/o schedule() - PIT slices them
+
+===== Step 6.1 : ACPI Shutdown, Polish & Production =====
+ACPI: probe EBDAseg=0x0 [0xE0000]=0xffffffff [0xF0000]=0xffffffff [0xFFFF0]=0xa8c0200f
+ACPI: RSDP found @ 0xf77e014 | FADT @ 0xf779000 | PM1a_CNT_BLK = 0x604
+ACPI: sys_shutdown() -> PM1a_CNT 0x604 (SLP_TYP5+SLP_EN) | sys_reboot() -> 8042 pulse then triple-fault fallback
+
+===== Step 7.1 : PCI Bus & Intel e1000 (DMA rings) =====
+PCI: scanning buses 0..255, slots 0..31 (cfg 0xCF8/0xCFC)...
+PCI: 0:0.0  8086:29c0  class 6:0  irq 255  bar0 0x0  cmd 0x7
+PCI: 0:1.0  1234:1111  class 3:0  irq 255  bar0 0x80000008  cmd 0x7
+PCI: 0:2.0  8086:100e  class 2:0  irq 11  bar0 0x81040000  cmd 0x7
+PCI: Intel 82540EM/e1000 latched (mmio 0x81040000 irq 11)
+PCI: 0:31.0  8086:2918  class 6:1  irq 255  bar0 0x0  cmd 0x7
+E1000: PCI COMMAND before = 0x7
+E1000: PCI COMMAND after  = 0x7
+E1000: BAR0 mmio 0x81040000 mapped (32 pages)
+E1000: MAC 52:54:0:12:34:56 (via RAL/RAH)
+E1000: RX ring ready (32 x 2048 B, RCTL=0x400801a)
+E1000: TX ring ready (32 desc, TCTL=0x4010a)
+E1000: link UP (STATUS=0x80080783)
+E1000 DBG: TDH=0x0 TDT=0x0 TCTL=0x4010a STATUS=0x80080783
+E1000 DBG: RDH=0x0 RDT=0x1f RCTL=0x400801a
+E1000 DBG: tx_cur=0 desc{addr=0x1233000 len=0 cmd=0x0 status=0x1}
+E1000 DBG: TDBAL=0x1232000 RDBAL=0x1211000 CR3=0x1000 resolve(txring)=0x1232000
+
+Step 7.1 Verification: broadcast TX #1 60 B -> DD set -> PASS
+E1000 DBG: TDH=0x2 TDT=0x2 TCTL=0x4010a STATUS=0x80080783
+E1000 DBG: RDH=0x0 RDT=0x1f RCTL=0x400801a
+E1000 DBG: tx_cur=2 desc{addr=0x1235000 len=0 cmd=0x0 status=0x1}
+E1000 DBG: TDBAL=0x1232000 RDBAL=0x1211000 CR3=0x1000 resolve(txring)=0x1232000
+Step 7.1 Verification: broadcast TX #2 60 B -> DD set -> PASS
+Step 7.1 Verification: raw packet transmit -> PASS
+
+===== Step 7.2 : Ethernet + ARP + IPv4/ICMP =====
+NET: stack online - IP 10.0.2.15/24 gw 10.0.2.2 MAC 52:54:0:12:34:56
+ARP: request who-has 10.0.2.2
+E1000: RX frame 64 bytes: 52 54 0 12 34 56 52 55 a 0 2 2 8 6 0 1 
+ARP: reply cached 10.0.2.2 at 52:55:a:0:2:2
+Step 7.2: gateway 10.0.2.2 resolved and cached (see `arp`)
+
+===== Step 9.1 : AHCI SATA + LBA DMA Read =====
+AHCI: scanning PCI for class 01:06 (SATA AHCI)...
+AHCI: no class 01:06 controller on any bus
+Step 9.1: no AHCI HBA/ports - skipped (attach AHCI disk)
+
+===== Step 9.2 : FAT32 Filesystem =====
+Step 9.2: no AHCI port - skipped
+
+===== Step 9.3 : FAT32 File Write =====
+Step 9.3: no FAT32 volume - skipped
+
+===== Step 10.1 : SMP Multi-Core + Protected Binary =====
+APIC: no RSDP - staying uniprocessor
+Step 10.1: no MADT/APIC - uniprocessor mode
+Step 10.1: ABI gate: syscalls only (0..6 console/proc, 20..24 sockets); kernel symbols exported to Ring 3: none (closed binary) -> PASS
+Step 10.1: protected-binary state: gate word 0xacce55ed (owner verified) -> PASS
+
+===== Step 10.2 : SMP Spinlocks & Multi-Core Scheduler =====
+Step 10.2: single CPU or no live APs - UP mode, scheduler on BSP only
+APIC: timer calibrated: 4294967295 ticks/100ms -> period 429496729/10ms
+Step 10.2: BSP LAPIC timer armed (period=429496729)
+
+===== Step 12.1 : User/Admin Directory Tree =====
+MOP OS - Booted into interactive terminal
+Current user: ABDALLAH | Path: /USERS/ABDALLAH/
+Type 'help' for a command list.
+/USERS/ABDALLAH> help
+MOP OS shell - available commands:
+  help             show this list
+  clear            clear the VGA console
+  ls [<path>]      list / or <path> (type, mode, size, name)
+  cat <file>       print a text file from the initrd
+  mem              PMM + heap memory stats
+  exec <elf>       load a ring-3 ELF and run it (user_app.elf)
+  shutdown         ACPI poweroff (soft-off to QEMU)
+  poweroff         alias of shutdown
+  reboot           8042 warm-reset (triple-fault fallback)
+  rxpoll           poll the e1000 RX ring for arrived frames
+  ping <ip>        ICMP echo to <ip> (4 rounds, needs ARP)
+  arp              show the ARP cache (IP -> MAC)
+  udp <ip> <port> <msg>
+                   send one UDP datagram (msg = single word)
+  udplisten <port> log UDP datagrams to <port> for 6s
+  fetch <ip> <port> TCP GET / (HTTP/1.0), print reply, close
+  portscan <ip> <start> <end>
+                   Ring-3 SYN/UDP probe sweep (<=16 ports)
+  sniffer <count>  Ring-3 raw capture (AF_PACKET, <=32 frames)
+  lsfat            list the FAT32 root directory (AHCI disk)
+  catfat <file>    print <file> from the FAT32 volume
+  writefat <file> <text>
+                   create/overwrite <file> with <text> (one word)
+  netstat        show current MAC/IP/network configuration
+  identity       display LIVE-USB identity and environment status
+  ai_status      show AI self-healing engine telemetry
+  ramdisk        show headless initrd status
+  mkdir <dir>    create a directory
+  rmdir <dir>    remove an empty directory
+  rm <file>      delete a file
+  mv <src> <dst> move/rename a file or directory
+/USERS/ABDALLAH> 

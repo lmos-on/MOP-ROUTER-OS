@@ -1,0 +1,108 @@
+<!-- Copyright (c) 2026 ABDELHABIB ABATIOU. All Rights Reserved. -->
+<!-- Proprietary Software: MOP® Router OS. -->
+<!-- Contact: abdelhabibabatiou6@gmail.com | +212 712 72 60 81 -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a09">
+  <title>MOP® Router OS | استهلاك الشبكة</title>
+  <style>
+    :root{color-scheme:dark;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#080a09;color:#f5f7f5;--panel:#101311;--line:#2c332e;--muted:#929a95;--accent:#b7f36b;--warning:#e4bd70}
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 50% 43%,rgb(44 62 45 / 24%),transparent 48%),#080a09}
+    button,select{font:inherit}
+    .layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+    .sidebar{position:sticky;top:0;align-self:start;grid-column:1;height:100vh;background:#101311;border-inline-end:1px solid var(--line);padding:24px 16px}
+    .brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgb(183 243 107 / 24%);border-radius:11px;background:rgb(183 243 107 / 8%);color:var(--accent);font-size:18px}
+    .side-label{margin:24px 10px 10px;color:var(--muted);font-size:11px}
+    .nav{display:grid;gap:5px}
+    .nav a{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 12px;border:1px solid transparent;border-radius:8px;color:#c5d0d7;text-decoration:none;font-size:13px}
+    .nav a:hover,.nav a[aria-current=page]{border-color:rgb(183 243 107 / 24%);background:rgb(183 243 107 / 8%);color:var(--accent)}
+    .nav-icon{display:inline-grid;width:18px;height:18px;flex:0 0 18px;place-items:center;color:var(--accent)}
+    .nav-icon svg{width:18px;height:18px}
+    .sidebar-note{margin:28px 8px 0;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px;line-height:1.7}
+    .content{grid-column:2;min-width:0;padding:0 28px 36px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;border-bottom:1px solid var(--line)}
+    .crumb{color:var(--muted);font-size:12px}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .language-select,.logout{height:40px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:#e8eef2;font-size:12px}
+    .logout{cursor:pointer}.logout:hover{border-color:var(--accent);color:var(--accent)}
+    .page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:26px 0 20px}
+    h1{margin:0;font-size:23px;font-weight:600}
+    .subheading{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+    .system-state{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #5b4b30;border-radius:9px;background:#28251e;color:var(--warning);font-size:12px;white-space:nowrap}
+    .state-dot{width:7px;height:7px;border-radius:50%;background:var(--warning)}
+    .notice{display:flex;gap:12px;padding:15px 16px;border:1px solid #5b4b30;border-radius:10px;background:#28251e;color:#ead8ae;font-size:13px;line-height:1.7}
+    .notice-icon{color:var(--warning);font-weight:700}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}
+    h2{margin:0;font-size:15px;font-weight:600}
+    .section-meta{color:var(--muted);font-size:11px}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .metric{min-height:128px;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .metric-label{color:#cbd5db;font-size:12px}
+    .metric-value{margin:17px 0 7px;color:#edf2ed;font-size:25px;font-weight:650}
+    .metric-detail{color:var(--muted);font-size:11px;line-height:1.6}
+    .panel{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .period-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);font-size:12px}
+    .period-row:last-child{border-bottom:0}
+    .period-label{color:var(--muted)}
+    .period-value{color:#e2e8e3}
+    .footnote{margin:12px 2px;color:var(--muted);font-size:11px;line-height:1.7}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar,.content{grid-column:1}.sidebar{position:sticky;top:0;z-index:10;height:auto;padding:10px 14px;border-inline-end:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:10px}.side-label,.sidebar-note{display:none}.nav{display:flex;overflow-x:auto;padding-top:8px}.nav a{flex:0 0 auto;min-height:38px}.content{padding:0 18px 26px}}
+    @media(max-width:600px){.content{padding-inline:14px}.topbar{min-height:60px}.page-heading{display:block}.system-state{margin-top:14px}.metrics{grid-template-columns:1fr}.metric{min-height:105px}.top-actions{gap:6px}.language-select,.logout{padding-inline:7px}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">⌁</span><span data-i18n="brand">MOP® Router OS</span></div>
+      <p class="side-label" data-i18n="menu">القائمة الرئيسية</p>
+      <nav class="nav" aria-label="القائمة الرئيسية">
+        <a href="/dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9m8 10V5m8 14v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span data-i18n="usageNav">استهلاك الشبكة</span></a>
+        <a href="/devices"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 17h6M10 7h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span data-i18n="devicesNav">الأجهزة المتصلة</span></a>
+        <a href="/sms"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="smsNav">رسائل SMS</span></a>
+        <a href="/settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span data-i18n="settingsNav">الإعدادات</span></a>
+      </nav>
+      <div class="sidebar-note" data-i18n="sidebarNote">هذه الواجهة غير مرتبطة حالياً بأي جهاز روتر.</div>
+    </aside>
+    <main class="content">
+      <header class="topbar"><span class="crumb" data-i18n="breadcrumb">الإدارة / استهلاك الشبكة</span><div class="top-actions">
+        <label class="visually-hidden" for="language-select" data-i18n="language">اللغة</label><select class="language-select" id="language-select" aria-label="اللغة"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
+        <button class="logout" id="logout-button" type="button" data-i18n="logout">تسجيل الخروج</button>
+      </div></header>
+      <div class="page-heading"><div><h1 data-i18n="title">استهلاك الشبكة</h1><p class="subheading" data-i18n="intro">عدادات التنزيل والرفع وحجم البيانات خلال المدة.</p></div><span class="system-state"><span class="state-dot" aria-hidden="true"></span><span data-i18n="notConfigured">ربط الروتور غير مهيأ</span></span></div>
+      <div class="notice" role="status"><span class="notice-icon" aria-hidden="true">!</span><span data-i18n="notice">ما كاينش اتصال بروتور أو API ديالو. ما غاديش نعرض أرقام استهلاك غير حقيقية.</span></div>
+      <div class="section-heading"><h2 data-i18n="liveCounters">عدادات الشبكة</h2><span class="section-meta" data-i18n="liveUnavailable">المعطيات المباشرة غير متاحة</span></div>
+      <section class="metrics" aria-label="عدادات الشبكة">
+        <article class="metric"><div class="metric-label" data-i18n="downloadSpeed">سرعة التنزيل</div><div class="metric-value">—</div><div class="metric-detail" data-i18n="waitingData">بانتظار بيانات الروتور</div></article>
+        <article class="metric"><div class="metric-label" data-i18n="uploadSpeed">سرعة الرفع</div><div class="metric-value">—</div><div class="metric-detail" data-i18n="waitingData">بانتظار بيانات الروتور</div></article>
+        <article class="metric"><div class="metric-label" data-i18n="uptime">مدة التشغيل</div><div class="metric-value">—</div><div class="metric-detail" data-i18n="counterUnavailable">عدادات الروتور غير متاحة حالياً</div></article>
+      </section>
+      <div class="section-heading"><h2 data-i18n="usageHistory">حجم البيانات المستهلكة</h2><span class="section-meta" data-i18n="notAvailable">غير متاح</span></div>
+      <section class="panel" aria-label="استهلاك البيانات حسب المدة">
+        <div class="period-row"><span class="period-label" data-i18n="periodToday">اليوم</span><span class="period-value">—</span></div>
+        <div class="period-row"><span class="period-label" data-i18n="periodMonth">هذا الشهر</span><span class="period-value">—</span></div>
+        <div class="period-row"><span class="period-label" data-i18n="periodTotal">الإجمالي</span><span class="period-value">—</span></div>
+      </section>
+      <p class="footnote" data-i18n="requirements">عرض بيانات فعلية يتطلب طراز الروتور وواجهة API موثقة تدعم قراءة عدادات الاستخدام.</p>
+    </main>
+  </div>
+  <script>
+    const messages={
+      ar:{brand:"MOP® Router OS",menu:"القائمة الرئيسية",usageNav:"استهلاك الشبكة",devicesNav:"الأجهزة المتصلة",smsNav:"رسائل SMS",settingsNav:"الإعدادات",sidebarNote:"هذه الواجهة غير مرتبطة حالياً بأي جهاز روتر.",breadcrumb:"الإدارة / استهلاك الشبكة",language:"اللغة",logout:"تسجيل الخروج",title:"استهلاك الشبكة",intro:"عدادات التنزيل والرفع وحجم البيانات خلال المدة.",notConfigured:"ربط الروتور غير مهيأ",notice:"ما كاينش اتصال بروتور أو API ديالو. ما غاديش نعرض أرقام استهلاك غير حقيقية.",liveCounters:"عدادات الشبكة",liveUnavailable:"المعطيات المباشرة غير متاحة",downloadSpeed:"سرعة التنزيل",uploadSpeed:"سرعة الرفع",uptime:"مدة التشغيل",waitingData:"بانتظار بيانات الروتور",counterUnavailable:"عدادات الروتور غير متاحة حالياً",usageHistory:"حجم البيانات المستهلكة",notAvailable:"غير متاح",periodToday:"اليوم",periodMonth:"هذا الشهر",periodTotal:"الإجمالي",requirements:"عرض بيانات فعلية يتطلب طراز الروتور وواجهة API موثقة تدعم قراءة عدادات الاستخدام.",logoutError:"تعذر تسجيل الخروج"},
+      en:{brand:"MOP® Router OS",menu:"Main menu",usageNav:"Network usage",devicesNav:"Connected devices",smsNav:"SMS messages",settingsNav:"Settings",sidebarNote:"This interface is not connected to a router.",breadcrumb:"Administration / Network usage",language:"Language",logout:"Sign out",title:"Network usage",intro:"Download and upload counters and data used over time.",notConfigured:"Router link not configured",notice:"No router or API connection is configured. Usage figures are not fabricated.",liveCounters:"Network counters",liveUnavailable:"Live data unavailable",downloadSpeed:"Download speed",uploadSpeed:"Upload speed",uptime:"Uptime",waitingData:"Waiting for router data",counterUnavailable:"Router counters are currently unavailable",usageHistory:"Data usage",notAvailable:"Unavailable",periodToday:"Today",periodMonth:"This month",periodTotal:"Total",requirements:"Live figures require the router model and a documented API that supports usage counters.",logoutError:"Could not sign out"},
+      fr:{brand:"MOP® Router OS",menu:"Menu principal",usageNav:"Consommation réseau",devicesNav:"Appareils connectés",smsNav:"Messages SMS",settingsNav:"Paramètres",sidebarNote:"Cette interface n'est pas connectée à un routeur.",breadcrumb:"Administration / Consommation réseau",language:"Langue",logout:"Déconnexion",title:"Consommation réseau",intro:"Compteurs de téléchargement, d'envoi et volume utilisé.",notConfigured:"Connexion du routeur non configurée",notice:"Aucune connexion au routeur ou à son API. Aucune valeur fictive n'est affichée.",liveCounters:"Compteurs réseau",liveUnavailable:"Données en direct indisponibles",downloadSpeed:"Vitesse de téléchargement",uploadSpeed:"Vitesse d'envoi",uptime:"Durée de fonctionnement",waitingData:"En attente des données du routeur",counterUnavailable:"Compteurs du routeur indisponibles",usageHistory:"Volume de données utilisé",notAvailable:"Indisponible",periodToday:"Aujourd'hui",periodMonth:"Ce mois-ci",periodTotal:"Total",requirements:"Les données réelles nécessitent le modèle du routeur et une API documentée prenant en charge les compteurs.",logoutError:"Échec de la déconnexion"},
+      es:{brand:"MOP® Router OS",menu:"Menú principal",usageNav:"Consumo de red",devicesNav:"Dispositivos conectados",smsNav:"Mensajes SMS",settingsNav:"Configuración",sidebarNote:"Esta interfaz no está conectada a un router.",breadcrumb:"Administración / Consumo de red",language:"Idioma",logout:"Cerrar sesión",title:"Consumo de red",intro:"Contadores de descarga, subida y volumen utilizado.",notConfigured:"Conexión del router no configurada",notice:"No hay conexión con el router ni su API. No se muestran cifras inventadas.",liveCounters:"Contadores de red",liveUnavailable:"Datos en vivo no disponibles",downloadSpeed:"Velocidad de descarga",uploadSpeed:"Velocidad de subida",uptime:"Tiempo activo",waitingData:"Esperando datos del router",counterUnavailable:"Contadores del router no disponibles",usageHistory:"Datos consumidos",notAvailable:"No disponible",periodToday:"Hoy",periodMonth:"Este mes",periodTotal:"Total",requirements:"Los datos reales requieren el modelo del router y una API documentada compatible con contadores.",logoutError:"No se pudo cerrar la sesión"}
+    };
+    const languageSelect=document.getElementById("language-select");let currentLanguage="ar";
+    function applyLanguage(code){const language=messages[code]||messages.ar;currentLanguage=messages[code]?code:"ar";document.documentElement.lang=currentLanguage;document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";document.title=`MOP® Router OS | ${language.title}`;languageSelect.value=currentLanguage;languageSelect.setAttribute("aria-label",language.language);document.querySelectorAll("[data-i18n]").forEach(element=>{const key=element.dataset.i18n;if(language[key])element.textContent=language[key];});}
+    languageSelect.addEventListener("change",()=>{localStorage.setItem("mop-language",languageSelect.value);applyLanguage(languageSelect.value);});
+    fetch("/api/session").then(response=>{if(!response.ok)throw new Error("Session is no longer valid");return response.json();}).then(session=>applyLanguage(localStorage.getItem("mop-language")||session.language)).catch(error=>{console.error(error);window.location.replace("/");});
+    document.getElementById("logout-button").addEventListener("click",async()=>{const button=document.getElementById("logout-button");button.disabled=true;try{const response=await fetch("/api/logout",{method:"POST"});if(!response.ok)throw new Error("Logout request failed");window.location.assign("/");}catch(error){console.error(error);button.disabled=false;button.textContent=messages[currentLanguage].logoutError;}});
+  </script>
+</body>
+</html>
